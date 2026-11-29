@@ -396,6 +396,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0438-find-all-anagrams-in-a-string](https://github.com/Lukam786/LeetCode-Problem/tree/master/0438-find-all-anagrams-in-a-string) |
 | [0443-string-compression](https://github.com/Lukam786/LeetCode-Problem/tree/master/0443-string-compression) |
 | [0474-ones-and-zeroes](https://github.com/Lukam786/LeetCode-Problem/tree/master/0474-ones-and-zeroes) |
+| [0516-longest-palindromic-subsequence](https://github.com/Lukam786/LeetCode-Problem/tree/master/0516-longest-palindromic-subsequence) |
 | [0520-detect-capital](https://github.com/Lukam786/LeetCode-Problem/tree/master/0520-detect-capital) |
 | [0556-next-greater-element-iii](https://github.com/Lukam786/LeetCode-Problem/tree/master/0556-next-greater-element-iii) |
 | [0557-reverse-words-in-a-string-iii](https://github.com/Lukam786/LeetCode-Problem/tree/master/0557-reverse-words-in-a-string-iii) |
@@ -570,6 +571,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0474-ones-and-zeroes](https://github.com/Lukam786/LeetCode-Problem/tree/master/0474-ones-and-zeroes) |
 | [0494-target-sum](https://github.com/Lukam786/LeetCode-Problem/tree/master/0494-target-sum) |
 | [0509-fibonacci-number](https://github.com/Lukam786/LeetCode-Problem/tree/master/0509-fibonacci-number) |
+| [0516-longest-palindromic-subsequence](https://github.com/Lukam786/LeetCode-Problem/tree/master/0516-longest-palindromic-subsequence) |
 | [0646-maximum-length-of-pair-chain](https://github.com/Lukam786/LeetCode-Problem/tree/master/0646-maximum-length-of-pair-chain) |
 | [0714-best-time-to-buy-and-sell-stock-with-transaction-fee](https://github.com/Lukam786/LeetCode-Problem/tree/master/0714-best-time-to-buy-and-sell-stock-with-transaction-fee) |
 | [0746-min-cost-climbing-stairs](https://github.com/Lukam786/LeetCode-Problem/tree/master/0746-min-cost-climbing-stairs) |
