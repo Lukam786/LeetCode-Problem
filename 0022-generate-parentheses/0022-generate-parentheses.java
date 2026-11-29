@@ -1,35 +1,24 @@
 
 class Solution {
-    public List<String> generateParenthesis(int n) {
-        List<String> result = new ArrayList<>();
+    public void helper(int open, int close, String str, int n, List<String> ans) {
 
-        backtrack(result, new StringBuilder(), 0, 0, n);
-
-        return result;
-    }
-
-    public void backtrack(List<String> result, StringBuilder sb,
-                          int open, int close, int n) {
-
-        if (sb.length() == 2 * n) {
-            result.add(sb.toString());
+        if (open == n && close == n) {
+            ans.add(str);
             return;
         }
 
         if (open < n) {
-            sb.append('(');
-
-            backtrack(result, sb, open + 1, close, n);
-
-            sb.deleteCharAt(sb.length() - 1);
+            helper(open + 1, close, str + "(", n, ans);
         }
 
         if (close < open) {
-            sb.append(')');
-
-            backtrack(result, sb, open, close + 1, n);
-
-            sb.deleteCharAt(sb.length() - 1);
+            helper(open, close + 1, str + ")", n, ans);
         }
+    }
+
+    public List<String> generateParenthesis(int n) {
+        List<String> ans = new ArrayList<>();
+        helper(0, 0, "", n, ans);
+        return ans;
     }
 }
