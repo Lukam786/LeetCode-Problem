@@ -1,35 +1,22 @@
-
 class Solution {
+
+    public int solve(int[] nums, int i, int currSum, int target) {
+
+        if (i == nums.length) {
+            if (currSum == target)
+                return 1;
+            else
+                return 0;
+        }
+
+        int plus = solve(nums, i + 1, currSum + nums[i], target);
+
+        int minus = solve(nums, i + 1, currSum - nums[i], target);
+
+        return plus + minus;
+    }
+
     public int findTargetSumWays(int[] nums, int target) {
-
-        int sum = 0;
-
-        for (int i = 0; i < nums.length; i++) {
-            sum += nums[i];
-        }
-
-        if (Math.abs(target) > sum) {
-            return 0;
-        }
-
-        if ((sum + target) % 2 != 0) {
-            return 0;
-        }
-
-        int newTarget = (sum + target) / 2;
-
-        int dp[] = new int[newTarget + 1];
-
-        dp[0] = 1;
-
-        for (int i = 0; i < nums.length; i++) {
-
-            for (int j = newTarget; j >= nums[i]; j--) {
-
-                dp[j] = dp[j] + dp[j - nums[i]];
-            }
-        }
-
-        return dp[newTarget];
+        return solve(nums, 0, 0, target);
     }
 }
