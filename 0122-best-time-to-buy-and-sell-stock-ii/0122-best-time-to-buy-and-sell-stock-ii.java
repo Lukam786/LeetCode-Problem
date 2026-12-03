@@ -1,46 +1,30 @@
-
 class Solution {
-
-    public int helper(int[] prices, int index, int buy, int n, int[][] dp) {
-
-        if (index == n) {
+    public static int profit(int[] prices,int index, int buy, int n,int dp[][]){
+        if(index==n){
             return 0;
         }
-
-        if (dp[index][buy] != -1) {
+        if(dp[index][buy]!=-1){
             return dp[index][buy];
         }
-
-        if (buy == 1) {
-
-            int take = -prices[index] + helper(prices, index + 1, 0, n, dp);
-
-            int notTake = helper(prices, index + 1, 1, n, dp);
-
-            return dp[index][buy] = Math.max(take, notTake);
-
-        } else {
-
-            int sell = prices[index] + helper(prices, index + 1, 1, n, dp);
-
-            int notSell = helper(prices, index + 1, 0, n, dp);
-
-            return dp[index][buy] = Math.max(sell, notSell);
+        if(buy==1){
+            int take=-prices[index]+profit(prices, index+1,0, n, dp);
+            int nottake=profit(prices,index+1,1,n, dp);
+            return dp[index][buy]=Math.max(take,nottake);
+        }
+        else{
+            int sell=prices[index]+profit(prices,index+1, 1, n, dp);
+            int notsell=profit(prices, index+1, 0, n, dp);
+            return dp[index][buy]=Math.max(sell, notsell);
         }
     }
-
     public int maxProfit(int[] prices) {
-
-        int n = prices.length;
-
-        int[][] dp = new int[n][2];
-
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < 2; j++) {
-                dp[i][j] = -1;
+        int n=prices.length; 
+        int dp[][]=new int[n][2];
+        for(int i=0; i<dp.length; i++){
+            for(int j=0; j<dp[0].length; j++){
+                dp[i][j]=-1;
             }
         }
-
-        return helper(prices, 0, 1, n, dp);
+     return   profit(prices,0,1,n,dp);
     }
 }
