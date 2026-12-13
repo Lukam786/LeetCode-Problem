@@ -1,53 +1,66 @@
+
+import java.util.*;
+
 class Solution {
+
+    List<List<Integer>> result = new ArrayList<>();
+
+    public void twoSum(int[] nums, int target, int i, int j) {
+
+        while(i < j) {
+
+            if(nums[i] + nums[j] > target) {
+                j--;
+            }
+            else if(nums[i] + nums[j] < target) {
+                i++;
+            }
+            else {
+
+                // Remove duplicates from both ends
+                while(i < j && nums[i] == nums[i + 1]) {
+                    i++;
+                }
+
+                while(i < j && nums[j] == nums[j - 1]) {
+                    j--;
+                }
+
+                // Store the triplet
+                result.add(Arrays.asList(-target, nums[i], nums[j]));
+
+                i++;
+                j--;
+            }
+        }
+    }
+
     public List<List<Integer>> threeSum(int[] nums) {
 
-        List<List<Integer>> result = new ArrayList<>();
+        int n = nums.length;
 
+        if(n < 3) {
+            return new ArrayList<>();
+        }
+
+        result.clear();
+
+        // Sort the array
         Arrays.sort(nums);
 
-        for (int i = 0; i < nums.length - 2; i++) {
+        // Fix one element
+        for(int i = 0; i <= n - 3; i++) {
 
-            // Skip duplicate first elements
-            if (i > 0 && nums[i] == nums[i - 1]) {
+            // Skip duplicate elements
+            if(i > 0 && nums[i] == nums[i - 1]) {
                 continue;
             }
 
-            int left = i + 1;
-            int right = nums.length - 1;
+            int n1 = nums[i];
+            int target = -n1;
 
-            while (left < right) {
-
-                int sum = nums[i] + nums[left] + nums[right];
-
-                if (sum == 0) {
-
-                    result.add(Arrays.asList(
-                        nums[i],
-                        nums[left],
-                        nums[right]
-                    ));
-
-                    // Skip duplicate left values
-                    while (left < right &&
-                           nums[left] == nums[left + 1]) {
-                        left++;
-                    }
-
-                    // Skip duplicate right values
-                    while (left < right &&
-                           nums[right] == nums[right - 1]) {
-                        right--;
-                    }
-
-                    left++;
-                    right--;
-
-                } else if (sum < 0) {
-                    left++;
-                } else {
-                    right--;
-                }
-            }
+            // Find remaining two elements
+            twoSum(nums, target, i + 1, n - 1);
         }
 
         return result;
