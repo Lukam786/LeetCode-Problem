@@ -1,10 +1,10 @@
 class Solution {
     public int missingNumber(int[] nums) {
-        int ans=0;
-        for(int i=0;i<nums.length; i++){
-            ans=ans^i;
-            ans=ans^nums[i];
+        int XOR=0;
+        for(int i=0; i<nums.length; i++){
+            XOR=XOR^i;
+            XOR=XOR^nums[i];
         }
-        return ans^nums.length;
+        return XOR^nums.length;
     }
 }
