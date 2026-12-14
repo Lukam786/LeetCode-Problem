@@ -1,7 +1,7 @@
 class Solution {
     public int search(int[] nums, int target) {
-        int n =nums.length;
-        int left=0; 
+        int n=nums.length;
+        int left=0;
         int right=n-1;
         while(left<right){
             int mid=(left+right)/2;
@@ -12,12 +12,13 @@ class Solution {
                 right=mid;
             }
         }
+
         int shift=left;
         left=0;
         right=n-1;
         while(left<=right){
-          int  mid=(left+right)/2;
-            int realmid=(shift+mid)%n;
+            int mid=(left+right)/2;
+            int realmid=(mid+shift)%n;
             if(nums[realmid]==target){
                 return realmid;
             }
@@ -29,6 +30,5 @@ class Solution {
             }
         }
         return -1;
-        
     }
 }
