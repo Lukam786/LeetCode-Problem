@@ -1,18 +1,27 @@
 class Solution {
     public void rotate(int[][] matrix) {
-        int n = matrix.length;
-        int matrix1[][] = new int[n][n];
-
-        for(int row=n-1; row>=0; row--){
-            for(int col=0; col<n; col++){
-                matrix1[col][n-1-row] = matrix[row][col];
-            }
+      int n=matrix.length;
+      int col=0;
+      while(col<n){
+        for(int row=col+1; row<n; row++){
+            int temp=matrix[row][col];
+            matrix[row][col]=matrix[col][row];
+            matrix[col][row]=temp;
         }
+        col++;
+      }  
 
-        for(int row=0; row<n; row++){
-            for(int col=0; col<n; col++){
-                matrix[row][col] = matrix1[row][col];
-            }
+      for(int r=0; r<matrix.length; r++){
+        int left=0;
+        int right=matrix.length-1;
+        while(left<right){
+            int temp=matrix[r][left];
+            matrix[r][left]=matrix[r][right];
+            matrix[r][right]=temp;
+            left++;
+            right--;
         }
+      }
+     
     }
 }
