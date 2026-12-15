@@ -2,21 +2,15 @@
 class Solution {
     public boolean canJump(int[] nums) {
 
-        int farthest = 0;
+        int finalPosition = nums.length - 1;
 
-        for (int i = 0; i < nums.length; i++) {
+        for (int idx = nums.length - 2; idx >= 0; idx--) {
 
-            if (i > farthest) {
-                return false;
-            }
-
-            farthest = Math.max(farthest, i + nums[i]);
-
-            if (farthest >= nums.length - 1) {
-                return true;
+            if (idx + nums[idx] >= finalPosition) {
+                finalPosition = idx;
             }
         }
 
-        return true;
+        return finalPosition == 0;
     }
 }
