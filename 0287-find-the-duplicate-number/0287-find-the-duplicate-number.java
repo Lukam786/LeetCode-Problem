@@ -1,12 +1,16 @@
 class Solution {
     public int findDuplicate(int[] nums) {
-        int[] ans=new int[nums.length];
+        HashMap<Integer,Integer> map=new HashMap<>();
+        int ans=0;
         for(int i=0; i<nums.length; i++){
-            ans[nums[i]]++;
-            if(ans[nums[i]]==2){
-                return nums[i];
+            int num=nums[i];
+                if(map.containsKey(num)){
+                   ans= num;
+                }
+                else{
+                    map.put(num,1);
+                }
             }
-        }
-        return -1;
+        return ans;
     }
 }
