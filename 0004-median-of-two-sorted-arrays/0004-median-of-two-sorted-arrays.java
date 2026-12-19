@@ -1,42 +1,47 @@
 
 class Solution {
     public double findMedianSortedArrays(int[] nums1, int[] nums2) {
-        if (nums1.length > nums2.length) {
+
+        if(nums1.length > nums2.length) {
             return findMedianSortedArrays(nums2, nums1);
         }
 
         int m = nums1.length;
         int n = nums2.length;
 
-        int low = 0;
-        int high = m;
+        int l = 0;
+        int r = m;
 
-        while (low <= high) {
-            int mid1 = low + (high - low) / 2;
-            int mid2 = (m + n + 1) / 2 - mid1;
+        while(l <= r) {
 
-            int left1 = (mid1 == 0) ? Integer.MIN_VALUE : nums1[mid1 - 1];
-            int right1 = (mid1 == m) ? Integer.MAX_VALUE : nums1[mid1];
+            int Px = l + (r - l) / 2;
+            int Py = (m + n + 1) / 2 - Px;
 
-            int left2 = (mid2 == 0) ? Integer.MIN_VALUE : nums2[mid2 - 1];
-            int right2 = (mid2 == n) ? Integer.MAX_VALUE : nums2[mid2];
+            // Left half elements
+            int x1 = (Px == 0) ? Integer.MIN_VALUE : nums1[Px - 1];
+            int x2 = (Py == 0) ? Integer.MIN_VALUE : nums2[Py - 1];
 
-            if (left1 <= right2 && left2 <= right1) {
-                if ((m + n) % 2 == 0) {
-                    int leftMax = Math.max(left1, left2);
-                    int rightMin = Math.min(right1, right2);
+            // Right half elements
+            int x3 = (Px == m) ? Integer.MAX_VALUE : nums1[Px];
+            int x4 = (Py == n) ? Integer.MAX_VALUE : nums2[Py];
 
-                    return ((double) leftMax + rightMin) / 2;
-                } else {
-                    return Math.max(left1, left2);
+            if(x1 <= x4 && x2 <= x3) {
+
+                if((m + n) % 2 == 1) {
+                    return Math.max(x1, x2);
                 }
-            } else if (left1 > right2) {
-                high = mid1 - 1;
-            } else {
-                low = mid1 + 1;
+
+                return ((double)Math.max(x1, x2) + Math.min(x3, x4)) / 2.0;
+            }
+
+            if(x1 > x4) {
+                r = Px - 1;
+            }
+            else {
+                l = Px + 1;
             }
         }
 
-        return 0.0;
+        return -1;
     }
 }
