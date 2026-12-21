@@ -1,18 +1,18 @@
 class Solution {
     public int strStr(String haystack, String needle) {
-        if(haystack.length()<needle.length()){
+        int s1=haystack.length();
+        int s2=needle.length();
+        if(s1<s2){
             return -1;
         }
-        for(int i=0; i<haystack.length(); i++){
-            int j=0;
-            while(j<needle.length()&& (i+j)<haystack.length()){
-                if(needle.charAt(j)!=haystack.charAt(i+j)){
+        for(int i=0; i<=s1-s2; i++){
+            for(int j=0; j<s2; j++){
+                if(haystack.charAt(i+j)!=needle.charAt(j)){
                     break;
                 }
-                j=j+1;
-            }
-            if(j==needle.length()){
-                return i;
+                if(j==s2-1){
+                    return i;
+                }
             }
         }
         return -1;
