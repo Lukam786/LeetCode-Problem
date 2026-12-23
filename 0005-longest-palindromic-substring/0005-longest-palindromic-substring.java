@@ -1,61 +1,50 @@
-
 class Solution {
-    public String longestPalindrome(String s) {
-        int n = s.length();
-        int dp[][] = new int[n][n];
+    int[][] t;
 
-        int left = 0;
-        int right = 0;
-        int ans = 1;
-
-        // Length 1
-        for(int i = 0; i < n; i++) {
-            dp[i][i] = 1;
+    public boolean solve(String s, int i, int j) {
+        if(i >= j) {
+            return true;
         }
 
-        // Length 2
-        for(int i = 0; i + 1 < n; i++) {
-            int start = i;
-            int end = i + 1;
+        if(t[i][j] != -1) {
+            return t[i][j] == 1;
+        }
 
-            if(s.charAt(start) == s.charAt(end)) {
-                dp[start][end] = 1;
-
-                if(ans < 2) {
-                    ans = 2;
-                    left = start;
-                    right = end;
-                }
+        if(s.charAt(i) == s.charAt(j)) {
+            if(solve(s, i+1, j-1)) {
+                t[i][j] = 1;
+                return true;
             }
         }
 
-        // Length 3 to n
-        for(int len = 3; len <= n; len++) {
-            for(int i = 0; i + len - 1 < n; i++) {
+        t[i][j] = 0;
+        return false;
+    }
 
-                int start = i;
-                int end = i + len - 1;
+    public String longestPalindrome(String s) {
+        int n = s.length();
+        t = new int[n][n];
 
-                if(s.charAt(start) == s.charAt(end) &&
-                   dp[start + 1][end - 1] == 1) {
+        for(int i=0; i<n; i++) {
+            for(int j=0; j<n; j++) {
+                t[i][j] = -1;
+            }
+        }
 
-                    dp[start][end] = 1;
+        int maxLen = 0;
+        int sp = 0;
 
-                    if(len > ans) {
-                        ans = len;
-                        left = start;
-                        right = end;
+        for(int i=0; i<n; i++) {
+            for(int j=i; j<n; j++) {
+                if(solve(s, i, j)) {
+                    if(j-i+1 > maxLen) {
+                        maxLen = j-i+1;
+                        sp = i;
                     }
                 }
             }
         }
 
-        String res = "";
-
-        for(int i = left; i <= right; i++) {
-            res += s.charAt(i);
-        }
-
-        return res;
+        return s.substring(sp, sp+maxLen);
     }
 }
