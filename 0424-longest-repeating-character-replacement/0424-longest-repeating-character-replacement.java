@@ -1,34 +1,34 @@
-
 class Solution {
     public int characterReplacement(String s, int k) {
-        int i = 0;
-        int j = 0;
 
-        int maxC = 0;
-        int max = 0;
+        int n = s.length();
 
-        int[] counts = new int[26];
+        int[] hash = new int[26];
 
-        while (j < s.length()) {
-            char c = s.charAt(j);
+        int left = 0;
+        int maxf = 0;
+        int maxLen = 0;
 
-            counts[c - 'A'] = counts[c - 'A'] + 1;
+        for (int right = 0; right < n; right++) {
 
-            maxC = Math.max(maxC, counts[c - 'A']);
+            hash[s.charAt(right) - 'A']++;
 
-            while ((j - i + 1) - maxC > k) {
-                char d = s.charAt(i);
+            maxf = Math.max(maxf, hash[s.charAt(right) - 'A']);
 
-                counts[d - 'A'] = counts[d - 'A'] - 1;
+            int changes = (right - left + 1) - maxf;
 
-                i = i + 1;
+            while (changes > k) {
+
+                hash[s.charAt(left) - 'A']--;
+
+                left++;
+
+                changes = (right - left + 1) - maxf;
             }
 
-            max = Math.max(max, j - i + 1);
-
-            j = j + 1;
+            maxLen = Math.max(maxLen, right - left + 1);
         }
 
-        return max;
+        return maxLen;
     }
 }
