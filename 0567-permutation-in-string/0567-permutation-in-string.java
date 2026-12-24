@@ -1,21 +1,27 @@
 class Solution {
     public boolean checkInclusion(String s1, String s2) {
-        int[] s1Count=new int[26];
-        int[] s2Count=new int[26];
-        for(int i=0; i<s1.length(); i++){
-            s1Count[s1.charAt(i)-'a']++;
+        int n=s1.length();
+        int m=s2.length();
+        if(n>m){
+            return false;
         }
-        for(int i=0; i<s2.length(); i++){
-            s2Count[s2.charAt(i)-'a']++;
-            
-            if(i>=s1.length()){
-                s2Count[s2.charAt(i-s1.length())-'a']--;
-            }
-            if(Arrays.equals(s1Count,s2Count)){
+        char[] arr=s1.toCharArray();
+        Arrays.sort(arr);
+        s1=new String(arr);
+        
+        for(int i=0; i<=m-n; i++){
+            String sub=s2.substring(i,i+n);
+
+            char[] temp=sub.toCharArray();
+
+            Arrays.sort(temp);
+
+            String s3=new String(temp);
+
+            if(s1.equals(s3)){
                 return true;
             }
         }
         return false;
-        
     }
 }
