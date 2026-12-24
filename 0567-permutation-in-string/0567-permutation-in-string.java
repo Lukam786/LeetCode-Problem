@@ -1,24 +1,19 @@
 class Solution {
     public boolean checkInclusion(String s1, String s2) {
-        int n=s1.length();
-        int m=s2.length();
-        if(n>m){
-            return false;
+        int freq1[]=new int[26];
+        int freq2[]=new int[26];
+
+        for(int i=0; i<s1.length(); i++){
+            freq1[s1.charAt(i)-'a']++;
         }
-        char[] arr=s1.toCharArray();
-        Arrays.sort(arr);
-        s1=new String(arr);
-        
-        for(int i=0; i<=m-n; i++){
-            String sub=s2.substring(i,i+n);
 
-            char[] temp=sub.toCharArray();
+        for(int j=0; j<s2.length(); j++){
+            freq2[s2.charAt(j)-'a']++;
 
-            Arrays.sort(temp);
-
-            String s3=new String(temp);
-
-            if(s1.equals(s3)){
+            if(j>=s1.length()){
+                freq2[s2.charAt(j-s1.length())-'a']--;
+            }
+            if(Arrays.equals(freq1,freq2)){
                 return true;
             }
         }
