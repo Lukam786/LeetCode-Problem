@@ -1,41 +1,25 @@
-
 class Solution {
     public String convert(String s, int numRows) {
-
-        if(numRows == 1 || numRows >= s.length()) {
+        if(numRows==1|| numRows>s.length()){
             return s;
         }
-
-        StringBuilder[] rows = new StringBuilder[numRows];
-
-        for(int i = 0; i < numRows; i++) {
-            rows[i] = new StringBuilder();
+        String[] ans=new String[numRows];
+        for(int i=0; i<numRows; i++){
+            ans[i]="";
         }
-
-        int currRow = 0;
-        boolean goingDown = false;
-
-        for(int i = 0; i < s.length(); i++) {
-
-            rows[currRow].append(s.charAt(i));
-
-            if(currRow == 0 || currRow == numRows - 1) {
-                goingDown = !goingDown;
+        int i=0;
+        while(i<s.length()){
+            for(int index=0; index<numRows && i<s.length(); index++){
+                ans[index]+=s.charAt(i++);
             }
-
-            if(goingDown) {
-                currRow++;
-            } else {
-                currRow--;
+            for(int index=numRows-2; index>0 && i<s.length(); index--){
+                ans[index]+=s.charAt(i++);
             }
         }
-
-        StringBuilder result = new StringBuilder();
-
-        for(int i = 0; i < numRows; i++) {
-            result.append(rows[i]);
+        StringBuilder sb=new StringBuilder();
+        for(String str:ans){
+            sb.append(str);
         }
-
-        return result.toString();
+        return sb.toString();
     }
 }
