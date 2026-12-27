@@ -1,23 +1,23 @@
 class Solution {
-    String[] map={"","","abc","def","ghi","jkl","mno","pqrs","tuv","wxyz"};
-    public List<String> letterCombinations(String digits) {
-        List<String>result=new ArrayList<>();
-        if(digits.length()==0){
-            return result;
-        }
-        backtrack(digits,0,"",result);
-        return result;  
+    static String[] map={"","","abc","def","ghi","jkl","mno","pqrs","tuv","wxyz"};
+    public void Recursion(String digits,int index,String curr, List<String> ans){
+       if(digits.length()==index){
+        ans.add(curr);
+        return;
+       }
+       int num=digits.charAt(index)-'0';
+       String letter=map[num];
+       for(int j=0; j<letter.length(); j++){
+         char ch=letter.charAt(j);
+         Recursion(digits,index+1,curr+ch,ans);
+       }
     }
-    public void backtrack(String digits,int index,String curr,List<String>result){
-        if(index==digits.length()){
-            result.add(curr);
-            return;
+    public List<String> letterCombinations(String digits) {
+        List<String> ans=new ArrayList<>();
+        if(digits.length()==0){
+            return ans;
         }
-        int digit=digits.charAt(index)-'0';
-        String letters=map[digit];
-        for(int i=0; i<letters.length(); i++){
-            char ch=letters.charAt(i);
-            backtrack(digits,index+1, curr+ch,result);
-        }
+        Recursion(digits,0,"",ans);
+        return ans;
     }
 }
