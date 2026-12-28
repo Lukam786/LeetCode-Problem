@@ -1,24 +1,43 @@
-
 class Solution {
-    public boolean wordBreak(String s, List<String> wordDict) {
-        HashSet<String> set = new HashSet<>(wordDict);
+    int n = 0;
 
-        int n = s.length();
-        boolean[] dp = new boolean[n + 1];
+    public boolean Recursion(int index, String s,
+                            HashSet<String> set, int[] dp) {
 
-        dp[0] = true;
+        if(index == n) {
+            return true;
+        }
 
-        for (int i = 1; i <= n; i++) {
-            for (int j = 0; j < i; j++) {
+        if(dp[index] != -1) {
+            return dp[index] == 1;
+        }
 
-                if (dp[j] && set.contains(s.substring(j, i))) {
-                    dp[i] = true;
-                    break;
+        for(int i = index; i < n; i++) {
+
+            String word = s.substring(index, i+1);
+
+            if(set.contains(word)) {
+
+                if(Recursion(i+1, s, set, dp)) {
+                    dp[index] = 1;
+                    return true;
                 }
             }
         }
 
-        return dp[n];
+        dp[index] = 0;
+        return false;
+    }
+
+    public boolean wordBreak(String s, List<String> wordDict) {
+
+        n = s.length();
+
+        HashSet<String> set = new HashSet<>(wordDict);
+
+        int[] dp = new int[n+1];
+        Arrays.fill(dp, -1);
+
+        return Recursion(0, s, set, dp);
     }
 }
-
