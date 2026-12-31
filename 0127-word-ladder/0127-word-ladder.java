@@ -1,6 +1,34 @@
+import java.util.*;
 
 class Solution {
-    public int ladderLength(String beginWord, String endWord, List<String> wordList) {
+
+    public List<String> getNeighbours(String word, HashSet<String> set) {
+
+        List<String> neighbours = new ArrayList<>();
+
+        for (int i = 0; i < word.length(); i++) {
+
+            for (char ch = 'a'; ch <= 'z'; ch++) {
+
+                if (ch == word.charAt(i)) {
+                    continue;
+                }
+
+                String newWord = word.substring(0, i)
+                        + ch
+                        + word.substring(i + 1, word.length());
+
+                if (set.contains(newWord)) {
+                    neighbours.add(newWord);
+                }
+            }
+        }
+
+        return neighbours;
+    }
+
+    public int ladderLength(String beginWord, String endWord,
+                            List<String> wordList) {
 
         HashSet<String> set = new HashSet<>(wordList);
 
@@ -8,49 +36,35 @@ class Solution {
             return 0;
         }
 
-        Queue<String> q = new LinkedList<>();
+        Queue<String> queue = new LinkedList<>();
 
-        q.add(beginWord);
+        queue.offer(beginWord);
+        set.remove(beginWord);
 
-        int length = 1;
+        int level = 0;
 
-        while (!q.isEmpty()) {
+        while (!queue.isEmpty()) {
 
-            int size = q.size();
+            int curLevelSize = queue.size();
 
-            for (int i = 0; i < size; i++) {
+            for (int i = 0; i < curLevelSize; i++) {
 
-                String word = q.remove();
+                String node = queue.poll();
 
-                if (word.equals(endWord)) {
-                    return length;
+                if (node.equals(endWord)) {
+                    return level + 1;
                 }
 
-                char[] arr = word.toCharArray();
+                List<String> neighbours = getNeighbours(node, set);
 
-                for (int j = 0; j < arr.length; j++) {
+                for (String word : neighbours) {
 
-                    char original = arr[j];
-
-                    for (char ch = 'a'; ch <= 'z'; ch++) {
-
-                        arr[j] = ch;
-
-                        String newWord = new String(arr);
-
-                        if (set.contains(newWord)) {
-
-                            q.add(newWord);
-
-                            set.remove(newWord);
-                        }
-                    }
-
-                    arr[j] = original;
+                    queue.offer(word);
+                    set.remove(word);
                 }
             }
 
-            length++;
+            level++;
         }
 
         return 0;
