@@ -5,19 +5,19 @@ class Solution {
         }
         int left=0;
         int right=x;
-       int result=1;
+        int result=1;
         while(left<=right){
             int mid=(left+right)/2;
-            long sqrd= (long)mid*mid;
-            if(sqrd==x){
+            long square=(long)mid*mid;
+            if(square==x){
                 return mid;
             }
-            else if(sqrd<x){
+            else if(square<x){
                 result=mid;
                 left=mid+1;
             }
             else{
-                right=mid-1;
+                 right=mid-1;
             }
         }
         return result;
